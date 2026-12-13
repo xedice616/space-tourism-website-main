@@ -1,0 +1,1035 @@
+/* ========== 1. Variables ========== */
+:root {
+  --color-dark: #0b0d17;
+  --color-white: #ffffff;
+  --color-light-blue: #d0d6f9;
+
+  --font-heading: "Bellefair", serif;
+  --font-nav: "Barlow Condensed", sans-serif;
+  --font-body: "Barlow", sans-serif;
+}
+
+/* ========== 2. Reset ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ========== 3. Global styles ========== */
+body {
+  min-height: 100vh;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+}
+
+/* Visible outline for keyboard users */
+a:focus-visible,
+button:focus-visible,
+[role="tabpanel"]:focus-visible {
+  outline: 2px solid var(--color-light-blue);
+  outline-offset: 4px;
+}
+
+/* Hidden above the screen until a keyboard user focuses it */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 3; /* above the header and the menu */
+  padding: 0.75rem 1rem;
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* main only gets focus from the skip link, so it needs no outline */
+main:focus {
+  outline: none;
+}
+
+/* ========== 4. Header (mobile) ========== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.logo img {
+  width: 2.5rem;
+}
+
+.menu-button {
+  position: relative;
+  z-index: 2; /* stays above the open menu */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* 44x44px tap area, negative margin keeps the icon in the same place */
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.71875rem -0.625rem;
+  background: none;
+  border: none;
+}
+
+/* ========== 5. Navigation (mobile) ========== */
+.main-nav {
+  display: none; /* closed by default */
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 16rem;
+  padding: 7rem 0 2rem 2rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(2.5rem);
+}
+
+/* JavaScript will change aria-expanded in a later step */
+.menu-button[aria-expanded="true"] + .main-nav {
+  display: block;
+}
+
+.main-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.main-nav a {
+  display: block;
+  border-right: 3px solid transparent;
+  font-family: var(--font-nav);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.main-nav span {
+  margin-right: 0.5rem;
+  font-weight: 700;
+}
+
+.main-nav a:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.main-nav a:active {
+  color: var(--color-light-blue);
+}
+
+/* Current page */
+.main-nav a[aria-current="page"] {
+  border-color: var(--color-white);
+}
+
+/* ========== 6. Tablet ========== */
+@media (min-width: 40em) {
+  .header {
+    padding: 0 0 0 2.5rem;
+  }
+
+  .logo img {
+    width: 3rem;
+  }
+
+  .menu-button {
+    display: none;
+  }
+
+  /* .menu-button + is needed to also win over the open mobile menu */
+  .main-nav,
+  .menu-button[aria-expanded="true"] + .main-nav {
+    display: block;
+    position: static;
+    width: auto;
+    padding: 0 3rem;
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .main-nav ul {
+    flex-direction: row;
+    gap: 2.25rem;
+  }
+
+  .main-nav a {
+    padding: 2.25rem 0;
+    border-right: none;
+    border-bottom: 3px solid transparent;
+    font-size: 0.875rem;
+  }
+
+  /* The design has no numbers on tablet */
+  .main-nav span {
+    display: none;
+  }
+}
+
+/* ========== 7. Desktop ========== */
+@media (min-width: 65em) {
+  .header {
+    padding: 2.5rem 0 0 3.5rem;
+  }
+
+  /* Decorative line between the logo and the navigation */
+  .header::before {
+    content: "";
+    flex: 1;
+    height: 1px;
+    margin: 0 -2rem 0 4rem;
+    background-color: rgba(255, 255, 255, 0.25);
+    position: relative;
+    z-index: 1; /* the line goes over the navigation background */
+  }
+
+  /* Puts the logo before the line */
+  .logo {
+    order: -1;
+  }
+
+  .main-nav,
+  .menu-button[aria-expanded="true"] + .main-nav {
+    padding: 0 7rem 0 6rem;
+  }
+
+  .main-nav ul {
+    gap: 3rem;
+  }
+
+  .main-nav a {
+    font-size: 1rem;
+  }
+
+  .main-nav span {
+    display: inline;
+  }
+}
+
+/* ========== 8. Home page (mobile) ========== */
+.page-home {
+  display: flex;
+  flex-direction: column;
+  background-image: url("./assets/home/background-home-mobile.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.page-home main {
+  flex: 1; /* takes the height left under the header */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 1.5rem 1.5rem 3rem;
+  text-align: center;
+}
+
+.hero {
+  max-width: 28rem;
+}
+
+.hero-title {
+  text-transform: uppercase;
+}
+
+.hero-subtitle {
+  display: block;
+  color: var(--color-light-blue);
+  font-family: var(--font-nav);
+  font-size: 1rem;
+  letter-spacing: 0.17em;
+}
+
+.hero-word {
+  display: block;
+  margin: 0.5rem 0;
+  font-size: 5rem;
+  line-height: 1.2;
+}
+
+.hero p {
+  color: var(--color-light-blue);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+/* Round link: equal width and height + 50% radius */
+.explore-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 9.375rem;
+  height: 9.375rem;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: box-shadow 0.3s;
+}
+
+/* Soft ring around the circle */
+.explore-link:hover,
+.explore-link:focus-visible {
+  box-shadow: 0 0 0 2rem rgba(255, 255, 255, 0.1);
+}
+
+/* ========== 9. Home page (tablet) ========== */
+@media (min-width: 40em) {
+  .page-home {
+    background-image: url("./assets/home/background-home-tablet.jpg");
+  }
+
+  .page-home main {
+    padding: 6.5rem 2.5rem 4rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+  }
+
+  .hero-word {
+    font-size: 9.375rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .explore-link {
+    width: 15rem;
+    height: 15rem;
+    font-size: 2rem;
+  }
+
+  .explore-link:hover,
+  .explore-link:focus-visible {
+    box-shadow: 0 0 0 4rem rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ========== 10. Home page (desktop) ========== */
+@media (min-width: 65em) {
+  .page-home {
+    background-image: url("./assets/home/background-home-desktop.jpg");
+  }
+
+  .page-home main {
+    flex-direction: row;
+    align-items: flex-end;
+    width: 100%;
+    max-width: 75rem; /* 1110px of content + side padding */
+    margin: 0 auto;
+    padding: 4rem 2.8125rem 8rem;
+    text-align: left;
+  }
+
+  .hero {
+    max-width: 28rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.75rem;
+  }
+
+  .hero p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  .explore-link {
+    width: 17rem;
+    height: 17rem;
+  }
+}
+
+/* ========== 11. Destination page (mobile) ========== */
+.page-destination {
+  background-image: url("./assets/destination/background-destination-mobile.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.page-destination main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1.5rem 3rem;
+  text-align: center;
+}
+
+.page-destination .page-heading {
+  font-family: var(--font-nav);
+  font-size: 1rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.page-destination .page-heading span {
+  margin-right: 0.75rem;
+  font-weight: 700;
+  opacity: 0.25;
+}
+
+.destination-image {
+  width: 10.625rem;
+  margin: 2rem 0 1.5rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.tabs button {
+  padding-bottom: 0.5rem;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--color-light-blue);
+  font-family: var(--font-nav);
+  font-size: 0.875rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.tabs button:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.tabs button[aria-selected="true"] {
+  border-color: var(--color-white);
+  color: var(--color-white);
+}
+
+.destination-info {
+  max-width: 28rem;
+}
+
+.destination-name {
+  margin-top: 1rem;
+  font-size: 3.5rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.destination-description {
+  color: var(--color-light-blue);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.destination-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.destination-facts dt {
+  color: var(--color-light-blue);
+  font-family: var(--font-nav);
+  font-size: 0.875rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.destination-facts dd {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  text-transform: uppercase;
+}
+
+.error-message {
+  margin-top: 1.5rem;
+}
+
+/* ========== 12. Destination page (tablet) ========== */
+@media (min-width: 40em) {
+  .page-destination {
+    background-image: url("./assets/destination/background-destination-tablet.jpg");
+  }
+
+  .page-destination main {
+    padding: 2.5rem 2.5rem 3.5rem;
+  }
+
+  .page-destination .page-heading {
+    align-self: flex-start;
+    font-size: 1.25rem;
+  }
+
+  .destination-image {
+    width: 18.75rem;
+    margin: 3.5rem 0 3rem;
+  }
+
+  .tabs button {
+    font-size: 1rem;
+  }
+
+  .destination-info {
+    max-width: 36rem;
+  }
+
+  .destination-name {
+    font-size: 5rem;
+  }
+
+  .destination-description {
+    font-size: 1rem;
+  }
+
+  .destination-facts {
+    flex-direction: row;
+    justify-content: space-around;
+    margin-top: 3rem;
+  }
+}
+
+/* ========== 13. Destination page (desktop) ========== */
+@media (min-width: 65em) {
+  .page-destination {
+    background-image: url("./assets/destination/background-destination-desktop.jpg");
+  }
+
+  /* Two columns: image on the left, tabs and text on the right */
+  .page-destination main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 4rem;
+    justify-items: start;
+    align-items: start;
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 4rem 2.8125rem;
+    text-align: left;
+  }
+
+  .page-destination .page-heading {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 1.75rem;
+  }
+
+  .destination-image {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    justify-self: center;
+    width: 27.8rem;
+    margin: 6rem 0 0;
+  }
+
+  .tabs {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 2rem;
+  }
+
+  .destination-info {
+    grid-column: 2;
+    grid-row: 3;
+    max-width: 28rem;
+  }
+
+  .destination-name {
+    font-size: 6.25rem;
+  }
+
+  .destination-description {
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  .destination-facts {
+    justify-content: flex-start;
+    gap: 5rem;
+  }
+
+  .error-message {
+    grid-column: 2;
+  }
+}
+
+/* ========== 14. Crew page (mobile) ========== */
+.page-crew {
+  display: flex;
+  flex-direction: column;
+  background-image: url("./assets/crew/background-crew-mobile.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.page-crew main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1.5rem 2rem;
+  text-align: center;
+}
+
+.page-crew .page-heading {
+  font-family: var(--font-nav);
+  font-size: 1rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.page-crew .page-heading span {
+  margin-right: 0.75rem;
+  font-weight: 700;
+  opacity: 0.25;
+}
+
+/* On mobile the design shows the image and dots above the text */
+.crew-image {
+  order: -2;
+  width: 100%;
+  height: 14rem;
+  object-fit: contain; /* keeps the image proportions */
+  margin-top: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.page-crew .page-heading {
+  order: -3;
+}
+
+.dots {
+  order: -1;
+  display: flex;
+  gap: 0.25rem;
+  margin: 1.25rem 0;
+}
+
+/* The button is bigger than the dot, so it is easier to tap */
+.dots button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: none;
+  border: none;
+  border-radius: 50%;
+}
+
+.dots button::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  opacity: 0.17;
+}
+
+.dots button:hover::before {
+  opacity: 0.5;
+}
+
+.dots button[aria-selected="true"]::before {
+  opacity: 1;
+}
+
+.crew-info {
+  max-width: 28rem;
+}
+
+.crew-role {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.crew-name {
+  margin: 0.25rem 0 1rem;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.crew-bio {
+  color: var(--color-light-blue);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+/* ========== 15. Crew page (tablet) ========== */
+@media (min-width: 40em) {
+  .page-crew {
+    background-image: url("./assets/crew/background-crew-tablet.jpg");
+  }
+
+  .page-crew main {
+    padding: 2.5rem 2.5rem 0;
+  }
+
+  .page-crew .page-heading {
+    align-self: flex-start;
+    font-size: 1.25rem;
+  }
+
+  /* Back to the HTML order: text, dots, image */
+  .crew-image,
+  .dots,
+  .page-crew .page-heading {
+    order: 0;
+  }
+
+  .crew-info {
+    max-width: 36rem;
+    margin-top: 3.5rem;
+  }
+
+  .crew-role {
+    font-size: 1.5rem;
+  }
+
+  .crew-name {
+    font-size: 2.5rem;
+  }
+
+  .crew-bio {
+    font-size: 1rem;
+  }
+
+  .dots {
+    margin: 2rem 0;
+  }
+
+  .crew-image {
+    height: 33rem;
+    margin-top: auto; /* pushes the image to the bottom */
+    border-bottom: none;
+  }
+}
+
+/* ========== 16. Crew page (desktop) ========== */
+@media (min-width: 65em) {
+  .page-crew {
+    background-image: url("./assets/crew/background-crew-desktop.jpg");
+  }
+
+  /* Two columns: text and dots on the left, image on the right */
+  .page-crew main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 2rem;
+    justify-items: start;
+    width: 100%;
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 4rem 2.8125rem 0;
+    text-align: left;
+  }
+
+  .page-crew .page-heading {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 1.75rem;
+  }
+
+  .crew-info {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    max-width: 36rem;
+    margin-top: 0;
+  }
+
+  .crew-role {
+    font-size: 2rem;
+  }
+
+  .crew-name {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .crew-bio {
+    max-width: 28rem;
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  .dots {
+    grid-column: 1;
+    grid-row: 3;
+    gap: 1rem;
+    margin: 0 0 6rem;
+  }
+
+  .dots button::before {
+    width: 0.9375rem;
+    height: 0.9375rem;
+  }
+
+  .crew-image {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    align-self: end;
+    height: 40rem;
+    max-height: calc(100vh - 10rem);
+    margin: 0;
+    object-position: bottom;
+  }
+
+  .page-crew .error-message {
+    grid-column: 1;
+  }
+}
+
+/* ========== 17. Technology page (mobile) ========== */
+.page-technology {
+  background-image: url("./assets/technology/background-technology-mobile.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.page-technology main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 3rem;
+  text-align: center;
+}
+
+.page-technology .page-heading {
+  font-family: var(--font-nav);
+  font-size: 1rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.page-technology .page-heading span {
+  margin-right: 0.75rem;
+  font-weight: 700;
+  opacity: 0.25;
+}
+
+/* The picture is as wide as the screen */
+.page-technology picture {
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.technology-image {
+  width: 100%;
+}
+
+.numbers {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0 1.5rem;
+}
+
+.numbers button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: none;
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+}
+
+.numbers button:hover {
+  border-color: var(--color-white);
+}
+
+.numbers button[aria-selected="true"] {
+  border-color: var(--color-white);
+  background-color: var(--color-white);
+  color: var(--color-dark);
+}
+
+.technology-info {
+  max-width: 32rem;
+  padding: 0 1.5rem;
+}
+
+.technology-label {
+  color: var(--color-light-blue);
+  font-family: var(--font-nav);
+  font-size: 0.875rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.technology-name {
+  margin: 0.5rem 0 1rem;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.technology-description {
+  color: var(--color-light-blue);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+/* ========== 18. Technology page (tablet) ========== */
+@media (min-width: 40em) {
+  .page-technology {
+    background-image: url("./assets/technology/background-technology-tablet.jpg");
+  }
+
+  .page-technology main {
+    padding-top: 2.5rem;
+  }
+
+  .page-technology .page-heading {
+    align-self: flex-start;
+    padding-left: 2.5rem;
+    font-size: 1.25rem;
+  }
+
+  .page-technology picture {
+    margin-top: 3.5rem;
+  }
+
+  .numbers {
+    margin: 3.5rem 0 2.5rem;
+  }
+
+  .numbers button {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.5rem;
+  }
+
+  .technology-label {
+    font-size: 1rem;
+  }
+
+  .technology-name {
+    font-size: 2.5rem;
+  }
+
+  .technology-description {
+    font-size: 1rem;
+  }
+}
+
+/* ========== 19. Technology page (desktop) ========== */
+@media (min-width: 65em) {
+  .page-technology {
+    background-image: url("./assets/technology/background-technology-desktop.jpg");
+  }
+
+  /* Three columns: numbers, text, picture */
+  .page-technology main {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto;
+    column-gap: 3rem;
+    justify-items: start;
+    align-items: center;
+    padding: 4rem 0 3rem max(2.8125rem, calc((100% - 69.375rem) / 2));
+    text-align: left;
+  }
+
+  .page-technology .page-heading {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    padding-left: 0;
+    font-size: 1.75rem;
+  }
+
+  .numbers {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: column;
+    gap: 2rem;
+    margin: 0;
+  }
+
+  .numbers button {
+    width: 5rem;
+    height: 5rem;
+    font-size: 2rem;
+  }
+
+  .technology-info {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: 32rem;
+    padding: 0 0 0 1rem;
+  }
+
+  .technology-name {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .technology-description {
+    max-width: 28rem;
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  .page-technology picture {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    width: min(32rem, 40vw);
+    margin-top: 4rem;
+  }
+
+  .page-technology .error-message {
+    grid-column: 2;
+  }
+}
+
+/* Keeps the error text away from the screen edges */
+.page-technology .error-message {
+  padding: 0 1.5rem;
+}

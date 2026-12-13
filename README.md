@@ -1,102 +1,105 @@
-# Frontend Mentor - Space tourism website
+# Space Tourism Website
 
-![Design preview for the Space tourism website coding challenge](./preview.jpg)
+Kosmik turizm haqqında dörd səhifəli veb sayt. [Frontend Mentor tapşırığı](https://www.frontendmentor.io/challenges/space-tourism-multipage-website-gRWj1URZ3) əsasında hazırlanıb.
 
-## Welcome! 👋
+![Home səhifəsinin desktop dizaynı](./preview.jpg)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. Our challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+Tapşırığın orijinal mətni: [ASSIGNMENT.md](./ASSIGNMENT.md)
 
-**To do this challenge, you need a strong understanding of HTML, CSS, and JavaScript.**
+## Layihənin məqsədi
 
-## The challenge
+HTML, CSS və Vanilla JavaScript biliklərini real layihədə tətbiq etmək: semantik HTML, responsive dizayn, accessibility və `fetch()` ilə data oxumaq. Framework və əlavə kitabxana istifadə olunmayıb.
 
-Your challenge is to build out this multi-page space tourism website and get it looking as close to the design as possible.
+## İstifadə olunan texnologiyalar
 
-**This project is a collaboration between us, Scrimba, and Kevin Powell. If you'd like to see how Kevin would tackle the project, you can [follow along on Scrimba's free course](https://scrimba.com/learn/spacetravel).**
+- HTML5
+- CSS3 (CSS dəyişənləri, Flexbox, Grid, media query)
+- Vanilla JavaScript (`fetch`, `async/await`, DOM)
+- JSON
+- Google Fonts: Bellefair, Barlow, Barlow Condensed (internet bağlantısı tələb edir)
 
-If you're working through it yourself, please use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+## Əsas xüsusiyyətlər
 
-If you choose to use a JS-heavy approach, we provide a local `data.json` file for the different page data. This means you'll be able to pull the data from there instead of using the separate `.html` files.
+- Dörd səhifə: Home, Destination, Crew, Technology
+- Mobil cihazlarda hamburger menyu (Escape ilə bağlanır)
+- 4 planet, 4 heyət üzvü və 3 texnologiya arasında tab-lar
+- Tab-lar arasında ← → düymələri ilə keçid
+- Data yüklənməsə, xəta mesajı
+- Klaviatura istifadəçiləri üçün görünən fokus çərçivəsi
+- "Skip to content" linki (Tab basanda görünür)
 
-Your users should be able to:
+## Qovluq strukturu
 
-- View the optimal layout for each of the website's pages depending on their device's screen size
-- See hover states for all interactive elements on the page
-- View each page and be able to toggle between the tabs to see new information
+```
+├── README.md
+├── ASSIGNMENT.md           tapşırığın orijinal mətni
+├── preview.jpg             dizayn nümunəsi
+└── starter-code/
+    ├── index.html          Home
+    ├── destination.html    Destination
+    ├── crew.html           Crew
+    ├── technology.html     Technology
+    ├── style.css           bütün səhifələrin stilləri
+    ├── script.js           mobil menyu (bütün səhifələr)
+    ├── destination.js      planet tab-ları
+    ├── crew.js             heyət tab-ları
+    ├── technology.js       texnologiya tab-ları
+    ├── data.json           planet, heyət və texnologiya məlumatları
+    └── assets/             şəkillər, ikonlar, favicon
+```
 
-### Want some support on the challenge? 
+`starter-code/` qovluğunda tapşırıqla gələn 11 köhnə HTML faylı da var (`destination-*.html`, `crew-*.html`, `technology-*.html`). Onlar yeni sayta bağlı deyil.
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+## Əsas fayllar
 
-## Where to find everything
+| Fayl | Nə edir |
+|---|---|
+| `index.html` | başlıq, təsvir və Destination səhifəsinə aparan "Explore" linki |
+| `destination.html` | planetin şəkli, təsviri, məsafəsi və səyahət vaxtı |
+| `crew.html` | heyət üzvünün rolu, adı, bioqrafiyası və şəkli |
+| `technology.html` | texnologiyanın adı, təsviri və şəkli |
+| `script.js` | menyunu açır və bağlayır, `aria-expanded` və ikonu dəyişir |
+| `destination.js` | `data.json`-dan `destinations` massivini göstərir |
+| `crew.js` | `crew` massivini göstərir |
+| `technology.js` | `technology` massivini göstərir, ekran ölçüsünə uyğun şəkillərin yollarını dəyişir |
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. The design download comes with a `README.md` file as well to help you get set up.
+## `data.json` necə istifadə olunur
 
-All the required assets for this project are in the `/assets` folder. The assets are already exported for the correct screen size and optimized. Some images are reusable at multiple screen sizes.
+1. Səhifə açılanda onun JavaScript faylı `fetch("./data.json")` çağırır.
+2. `response.json()` cavabı JavaScript obyektinə çevirir.
+3. Uyğun massiv dəyişəndə saxlanılır və birinci element göstərilir.
+4. Düyməyə klik ediləndə həmin sıra nömrəli element göstərilir.
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project.
+**Vacib:** düymələrin HTML-dəki sırası `data.json`-dakı sıra ilə eyni olmalıdır. Yeni element əlavə edəndə HTML-ə düymə də əlavə edilməlidir.
 
-## Using AI coding assistants
+Hər səhifədə birinci elementin mətni HTML-də də yazılıb. Data yüklənməsə, səhifə boş qalmır.
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+## Layihəni necə işə salmaq
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+1. Repozitoriyanı yükləyin və VS Code-da açın.
+2. **Live Server** genişlənməsini quraşdırın.
+3. `starter-code/index.html` faylına sağ klik edib **Open with Live Server** seçin.
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+### Niyə `file://` işləmir
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+Faylı iki dəfə klikləyib açsanız, ünvan `file://` ilə başlayır. Brauzerlər təhlükəsizlik səbəbindən belə səhifələrdə `fetch()` sorğusunu bloklayır. Nəticədə tab-lar dəyişmir və xəta mesajı görünür. Live Server faylları `http://` ilə göstərir, ona görə problem olmur.
 
-## Building your project
+## Responsive dizayn
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+Stillər mobile-first yazılıb.
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+| Ekran | Breakpoint | Görünüş |
+|---|---|---|
+| Mobil | 640px-dən kiçik | hamburger menyu, bir sütun |
+| Planşet | `40em` (640px) və yuxarı | üfüqi menyu, böyük yazılar |
+| Desktop | `65em` (1040px) və yuxarı | bəzək xətti, menyuda nömrələr, iki və ya üç sütun |
 
-## Deploying your project
+Hər ölçü üçün ayrı fon şəkli istifadə olunur.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+## Layihənin vəziyyəti
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
-
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
-
-## Create a custom `README.md`
-
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
-
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
-
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
-
-## Submitting your solution
-
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
-
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
-
-## Sharing your solution
-
-There are multiple places you can share your solution:
-
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
-
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-**Have fun building!** 🚀
+- ✅ Dörd səhifə və onların funksionallığı hazırdır.
+- ✅ Edge brauzerində avtomatik yoxlanılıb (320px-dən 1920px-ə qədər üfüqi scroll yoxdur).
+- ⬜ Figma faylı ilə dəqiq ölçü müqayisəsi
+- ⬜ Real telefon və digər brauzerlərdə yoxlama
+- ⬜ Sayta yerləşdirmə (deploy)

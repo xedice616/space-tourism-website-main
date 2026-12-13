@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+
+  <title>Frontend Mentor | Technology - Space tourism</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow&family=Barlow+Condensed:wght@400;700&family=Bellefair&display=swap">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+  <script src="./technology.js" defer></script>
+</head>
+<body class="page-technology">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="header">
+    <a class="logo" href="./index.html">
+      <img src="./assets/shared/logo.svg" alt="Space tourism home">
+    </a>
+
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+      <img src="./assets/shared/icon-hamburger.svg" alt="">
+    </button>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li>
+          <a href="./index.html"><span aria-hidden="true">00</span> Home</a>
+        </li>
+        <li>
+          <a href="./destination.html"><span aria-hidden="true">01</span> Destination</a>
+        </li>
+        <li>
+          <a href="./crew.html"><span aria-hidden="true">02</span> Crew</a>
+        </li>
+        <li>
+          <a href="./technology.html" aria-current="page"><span aria-hidden="true">03</span> Technology</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <h1 class="page-heading"><span aria-hidden="true">03</span> Space launch 101</h1>
+
+    <picture>
+      <source media="(min-width: 65em)" srcset="./assets/technology/image-launch-vehicle-portrait.jpg">
+      <img class="technology-image" src="./assets/technology/image-launch-vehicle-landscape.jpg" alt="Launch vehicle">
+    </picture>
+
+    <div class="numbers" role="tablist" aria-label="Technologies">
+      <button type="button" role="tab" id="tab-vehicle" aria-selected="true" aria-controls="technology-panel" tabindex="0" aria-label="Launch vehicle">1</button>
+      <button type="button" role="tab" id="tab-spaceport" aria-selected="false" aria-controls="technology-panel" tabindex="-1" aria-label="Spaceport">2</button>
+      <button type="button" role="tab" id="tab-capsule" aria-selected="false" aria-controls="technology-panel" tabindex="-1" aria-label="Space capsule">3</button>
+    </div>
+
+    <div class="technology-info" id="technology-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-vehicle">
+      <p class="technology-label">The terminology...</p>
+      <h2 class="technology-name">Launch vehicle</h2>
+      <p class="technology-description">A launch vehicle or carrier rocket is a rocket-propelled
+        vehicle used to carry a payload from Earth's surface to space, usually to Earth orbit or
+        beyond. Our WEB-X carrier rocket is the most powerful in operation. Standing 150 metres
+        tall, it's quite an awe-inspiring sight on the launch pad!</p>
+    </div>
+
+    <p class="error-message" role="alert" hidden></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+
+  <title>Frontend Mentor | Crew - Space tourism</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow&family=Barlow+Condensed:wght@400;700&family=Bellefair&display=swap">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+  <script src="./crew.js" defer></script>
+</head>
+<body class="page-crew">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="header">
+    <a class="logo" href="./index.html">
+      <img src="./assets/shared/logo.svg" alt="Space tourism home">
+    </a>
+
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+      <img src="./assets/shared/icon-hamburger.svg" alt="">
+    </button>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li>
+          <a href="./index.html"><span aria-hidden="true">00</span> Home</a>
+        </li>
+        <li>
+          <a href="./destination.html"><span aria-hidden="true">01</span> Destination</a>
+        </li>
+        <li>
+          <a href="./crew.html" aria-current="page"><span aria-hidden="true">02</span> Crew</a>
+        </li>
+        <li>
+          <a href="./technology.html"><span aria-hidden="true">03</span> Technology</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <h1 class="page-heading"><span aria-hidden="true">02</span> Meet your crew</h1>
+
+    <div class="crew-info" id="crew-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-hurley">
+      <p class="crew-role">Commander</p>
+      <h2 class="crew-name">Douglas Hurley</h2>
+      <p class="crew-bio">Douglas Gerald Hurley is an American engineer, former Marine Corps pilot
+        and former NASA astronaut. He launched into space for the third time as commander of
+        Crew Dragon Demo-2.</p>
+    </div>
+
+    <div class="dots" role="tablist" aria-label="Crew members">
+      <button type="button" role="tab" id="tab-hurley" aria-selected="true" aria-controls="crew-panel" tabindex="0" aria-label="Douglas Hurley"></button>
+      <button type="button" role="tab" id="tab-shuttleworth" aria-selected="false" aria-controls="crew-panel" tabindex="-1" aria-label="Mark Shuttleworth"></button>
+      <button type="button" role="tab" id="tab-glover" aria-selected="false" aria-controls="crew-panel" tabindex="-1" aria-label="Victor Glover"></button>
+      <button type="button" role="tab" id="tab-ansari" aria-selected="false" aria-controls="crew-panel" tabindex="-1" aria-label="Anousheh Ansari"></button>
+    </div>
+
+    <img class="crew-image" src="./assets/crew/image-douglas-hurley.webp" alt="Douglas Hurley">
+
+    <p class="error-message" role="alert" hidden></p>
+  </main>
+</body>
+</html>
